@@ -1,7 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import { Button } from "../design-system/Button";
 import { DonutChart } from "../design-system/DonutChart";
-import { Card } from "../design-system/Card";
 import { UploadIcon } from "../design-system/icons/UploadIcon";
 import { AnalyzeIcon } from "../design-system/icons/AnalyzeIcon";
 import { FindingsIcon } from "../design-system/icons/FindingsIcon";
@@ -435,12 +434,10 @@ export function Overview({
     color: DETECTOR_COLORS[detectorId],
   }));
 
-  const totalDetectors = DETECTOR_IDS.length;
+  const totalDetectors: number = DETECTOR_IDS.length;
   const activeCount = activeDetectorIds.length;
   const coveragePercent =
-    totalDetectors === 0
-      ? 0
-      : Math.round((activeCount / totalDetectors) * 100);
+    Math.round((activeCount / totalDetectors) * 100);
 
   return (
     <div className="relative min-h-[calc(100vh-56px)] overflow-hidden bg-[#070914] text-[#eeeaf7]">
@@ -641,7 +638,7 @@ export function Overview({
             <MetricCard
               icon={ClockIcon}
               label="Last analysis"
-              value={latest ? formatSessionTime(latest.analyzedAt) : "—"}
+              value={latest ? formatSessionTime(latest.analyzedAt) : "â€”"}
               detail={
                 latest
                   ? new Date(latest.analyzedAt).toLocaleDateString()
@@ -676,7 +673,7 @@ export function Overview({
 
             {allFindings.length === 0 && (
               <p className="absolute bottom-3 left-0 right-0 text-center text-[9px] text-[#5f596d]">
-                No findings yet — analyze a capture to populate detection activity.
+                No findings yet â€” analyze a capture to populate detection activity.
               </p>
             )}
           </Panel>
@@ -874,9 +871,9 @@ export function Overview({
                   </p>
                   <p className="mt-1 text-[9px] text-[#70697d]">
                     {new Date(latest.analyzedAt).toLocaleDateString()}{" "}
-                    <span className="px-1.5">•</span>
+                    <span className="px-1.5">â€¢</span>
                     {formatSessionTime(latest.analyzedAt)}
-                    <span className="px-1.5">•</span>
+                    <span className="px-1.5">â€¢</span>
                     {latest.findings.length}{" "}
                     {latest.findings.length === 1 ? "finding" : "findings"}
                   </p>
