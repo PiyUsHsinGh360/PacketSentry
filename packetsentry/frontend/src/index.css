@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-surface;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+
+  /* IPs, ports, hashes, and technique IDs use monospace - never body copy. */
+  .font-data {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  /**
+   * Shared focus-visible treatment (Stage 19) - applied explicitly on
+   * every interactive element (Button, Sidebar nav items, the file
+   * input in Analyze) rather than left to each browser's unstyled
+   * default outline. Only `:focus-visible`, not plain `:focus`, so it
+   * shows for keyboard/programmatic focus without flashing on every
+   * mouse click. One definition here means retuning the focus
+   * treatment project-wide never requires touching a component.
+   */
+  .focus-ring {
+    @apply outline-none;
+  }
+  .focus-ring:focus-visible {
+    @apply ring-2 ring-accent ring-offset-2 ring-offset-surface;
+  }
+
+  /**
+   * Stage 29: the shared "nested panel" treatment for evidence items,
+   * correlation-reason entries, and technical-detail blocks inside an
+   * expanded finding - one step darker/quieter than `Card` itself, so
+   * a panel-within-a-panel reads as a clear sub-level instead of two
+   * indistinguishable bordered boxes stacked on each other. Purely
+   * visual - carries no semantics, so it drops onto any existing
+   * `<div>`/`<li>` without changing behavior.
+   */
+  .panel-inset {
+    @apply rounded-xl border border-surface-border/70 bg-surface-elevated/40;
+  }
+
+  /**
+   * Stage 29: the fixed, decorative background atmosphere layer (see
+   * `layout/AppShell.tsx`). Two soft, low-opacity radial blooms (blue
+   * + a restrained violet) plus a faint dot-mesh texture evoking the
+   * product's own "network structure" mark - never full-bleed color,
+   * never bright enough to affect text contrast, since `aria-hidden`
+   * content sits strictly behind every real panel (`z-index` 0, all
+   * content stacks above it). `motion-safe:animate-drift` is the only
+   * motion here, and the project's existing global reduced-motion
+   * kill-switch already collapses it to static for anyone who has
+   * `prefers-reduced-motion: reduce` set.
+   */
+  .app-atmosphere {
+    background-color: #08050d;
+    background-image:
+      radial-gradient(ellipse 100% 65% at 18% -15%, rgba(139, 92, 246, 0.4), transparent 58%),
+      radial-gradient(ellipse 70% 55% at 100% 0%, rgba(217, 70, 239, 0.16), transparent 55%),
+      radial-gradient(ellipse 90% 75% at 95% 105%, rgba(79, 141, 253, 0.2), transparent 60%),
+      radial-gradient(ellipse 70% 55% at -5% 100%, rgba(124, 58, 237, 0.22), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 50% 45%, rgba(88, 28, 235, 0.08), transparent 65%),
+      radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: auto, auto, auto, auto, auto, 26px 26px;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  }
+
+  /**
+   * Stage 29: a smaller, page-local echo of `.app-atmosphere` for the
+   * one hero surface per page that should feel like the atmosphere is
+   * "leaking into" the panel (Overview's intro card, Analyze's
+   * dropzone) - always paired with `overflow-hidden` and `relative`
+   * on the parent, and always `aria-hidden`, since it carries no
+   * content of its own.
+   */
+  .panel-glow {
+    background-image:
+      radial-gradient(ellipse 70% 100% at 100% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 80% at 0% 100%, rgba(79, 141, 253, 0.12), transparent 60%);
+  }
+}
+
+/**
+ * Global reduced-motion kill-switch (Stage 19). Collapses every
+ * animation/transition in the app to effectively-instant for anyone
+ * with `prefers-reduced-motion: reduce` set at the OS level - a
+ * single project-wide rule rather than a per-component reduced-motion
+ * check, so a future component that adds a transition is covered
+ * automatically without remembering to opt in.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

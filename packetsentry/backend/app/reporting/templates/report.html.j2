@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PacketSentry Report — {{ filename }}</title>
+<style>
+  :root {
+    --info: #6b7280; --low: #2563eb; --medium: #b45309;
+    --high: #c2410c; --critical: #b91c1c;
+  }
+  body { font-family: -apple-system, Segoe UI, Helvetica, Arial, sans-serif;
+         margin: 0; padding: 2rem; color: #1f2933; background: #fafafa; }
+  h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; border-bottom: 1px solid #d1d5db;
+       padding-bottom: 0.25rem; }
+  .meta { color: #52606d; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+  th, td { text-align: left; padding: 0.4rem 0.6rem; border: 1px solid #e2e8f0;
+           font-size: 0.9rem; vertical-align: top; }
+  th { background: #f1f5f9; }
+  .finding { border: 1px solid #d1d5db; border-radius: 6px; padding: 1rem;
+             margin: 1rem 0; background: #ffffff; }
+  .severity { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 4px;
+              color: #ffffff; font-size: 0.8rem; font-weight: 600; }
+  .severity-INFO { background: var(--info); }
+  .severity-LOW { background: var(--low); }
+  .severity-MEDIUM { background: var(--medium); }
+  .severity-HIGH { background: var(--high); }
+  .severity-CRITICAL { background: var(--critical); }
+  .limitations { color: #92400e; font-size: 0.85rem; }
+  .empty-state { color: #52606d; font-style: italic; }
+  .status-invalid { color: #b91c1c; font-weight: 600; }
+  ul { margin: 0.25rem 0; padding-left: 1.25rem; }
+  code { background: #f1f5f9; padding: 0.1rem 0.3rem; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>PacketSentry Investigation Report</h1>
+<div class="meta">
+  Capture: <strong>{{ filename }}</strong>
+  {% if result.input.capture_format %}({{ result.input.capture_format }}){% endif %}
+  &nbsp;·&nbsp; Generated: {{ generated_at.isoformat() }}
+  &nbsp;·&nbsp; Status: {{ result.status.value }}
+</div>
+
+{% if result.status.value == "INVALID_INPUT" %}
+
+  <h2>Analysis Could Not Be Completed</h2>
+  <p class="status-invalid">
+    The submitted capture failed input validation and was not analyzed.
+  </p>
+  {% if result.ingestion_error %}
+    <table>
+      <tr><th>Error code</th><td><code>{{ result.ingestion_error.code }}</code></td></tr>
+      <tr><th>Detail</th><td>{{ result.ingestion_error.message }}</td></tr>
+    </table>
+  {% endif %}
+
+{% else %}
+
+  <h2>Processing Summary</h2>
+  <table>
+    <tr><th>Packets read</th><td>{{ result.statistics.total_packets_read }}</td></tr>
+    <tr><th>Successfully normalized</th><td>{{ result.statistics.successfully_normalized_packets }}</td></tr>
+    <tr><th>Malformed packets skipped</th><td>{{ result.statistics.malformed_packets_skipped }}</td></tr>
+    <tr><th>Flows reconstructed</th><td>{{ result.statistics.flow_count }}</td></tr>
+    <tr><th>ARP observations</th><td>{{ result.statistics.arp_observation_count }}</td></tr>
+    <tr><th>Hosts observed</th><td>{{ result.statistics.host_count }}</td></tr>
+    <tr><th>Analysis windows</th><td>{{ result.statistics.window_count }}</td></tr>
+    <tr><th>Raw detections</th><td>{{ result.statistics.raw_detection_count }}</td></tr>
+    <tr><th>Correlated findings</th><td>{{ result.statistics.correlated_finding_count }}</td></tr>
+    <tr><th>Findings reported</th><td>{{ result.statistics.finding_count }}</td></tr>
+  </table>
+
+  <h2>Findings ({{ result.findings|length }})</h2>
+
+  {% if result.findings|length == 0 %}
+    <p class="empty-state">
+      No findings were produced for this capture. This is a normal,
+      honest outcome — not every capture contains suspicious activity.
+    </p>
+  {% else %}
+    {% for f in result.findings %}
+    <div class="finding">
+      <h3>
+        {{ f.title }}
+        <span class="severity severity-{{ f.severity.value }}">{{ f.severity.value }}</span>
+      </h3>
+      <table>
+        <tr><th>Finding ID</th><td><code>{{ f.finding_id }}</code></td></tr>
+        <tr><th>Category</th><td>{{ f.category }}</td></tr>
+        <tr><th>Risk score</th><td>{{ f.risk_score }} / 100</td></tr>
+        <tr><th>Evidence confidence</th><td>{{ f.evidence_confidence.value }}</td></tr>
+        <tr><th>Detectors</th><td>{{ f.detector_ids|join(', ') }}</td></tr>
+        <tr><th>Supporting detections</th><td>{{ f.supporting_detection_count }}</td></tr>
+        {% if f.primary_host %}<tr><th>Primary host</th><td>{{ f.primary_host }}</td></tr>{% endif %}
+        {% if f.affected_hosts %}<tr><th>Affected hosts</th><td>{{ f.affected_hosts|join(', ') }}</td></tr>{% endif %}
+        {% if f.affected_flow_keys %}<tr><th>Affected flows</th><td>{{ f.affected_flow_keys|join(', ') }}</td></tr>{% endif %}
+        <tr><th>Evidence packet indices</th><td>{{ f.evidence_packet_indices|length }} packet(s)</td></tr>
+        {% if f.observed_at_range[0] is not none or f.observed_at_range[1] is not none %}
+        <tr><th>Observed time range</th><td>{{ f.observed_at_range[0] }} – {{ f.observed_at_range[1] }}</td></tr>
+        {% endif %}
+      </table>
+
+      <p><strong>Explanation:</strong> {{ f.explanation }}</p>
+
+      {% if f.limitations %}
+        <p class="limitations"><strong>Limitations:</strong></p>
+        <ul class="limitations">
+          {% for lim in f.limitations %}<li>{{ lim }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if f.correlation_reasons %}
+        <p><strong>Correlation reasons:</strong></p>
+        <ul>
+          {% for r in f.correlation_reasons %}
+          <li><code>{{ r.rule }}</code> — {{ r.detail }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <details>
+        <summary>Risk score breakdown</summary>
+        <table>
+          <tr><th>Base evidence strength</th><td>{{ f.risk_score_breakdown.base_evidence_strength }}</td></tr>
+          <tr><th>Supporting evidence bonus</th><td>{{ f.risk_score_breakdown.supporting_evidence_bonus }}</td></tr>
+          <tr><th>Correlation bonus</th><td>{{ f.risk_score_breakdown.correlation_bonus }}</td></tr>
+          <tr><th>Scope bonus</th><td>{{ f.risk_score_breakdown.scope_bonus }}</td></tr>
+          <tr><th>Sustained activity bonus</th><td>{{ f.risk_score_breakdown.sustained_activity_bonus }}</td></tr>
+          <tr><th>Raw total (pre-clamp)</th><td>{{ f.risk_score_breakdown.raw_total }}</td></tr>
+          <tr><th>Final score (clamped 0-100)</th><td>{{ f.risk_score_breakdown.clamped_score }}</td></tr>
+        </table>
+      </details>
+    </div>
+    {% endfor %}
+  {% endif %}
+
+  {% if result.detector_errors %}
+  <h2>Detector Errors (non-fatal)</h2>
+  <p class="empty-state">
+    The following detector(s) failed during analysis. Results from
+    every other detector above are unaffected and still valid.
+  </p>
+  <table>
+    <tr><th>Detector</th><th>Error type</th><th>Message</th></tr>
+    {% for e in result.detector_errors %}
+    <tr><td>{{ e.detector_id }}</td><td>{{ e.error_type }}</td><td>{{ e.message }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+{% endif %}
+
+<h2>About This Report</h2>
+<p class="meta">
+  Risk scores are deterministic heuristic prioritization scores, not
+  probabilities of compromise, malware, or attack success. Findings
+  describe observed network behavior only — this report makes no claim
+  of confirmed compromise, attacker identity, or malware presence
+  beyond what is stated explicitly above. Generated entirely offline
+  by PacketSentry; no external service was contacted while producing
+  this document.
+</p>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+pytest==8.3.4
+httpx==0.28.1
+
+# Stage 14: required by FastAPI/Starlette to parse multipart/form-data
+# file uploads (POST /api/v1/analyze). Without it, UploadFile raises
+# at request time.
+python-multipart==0.0.20
+
+# Stage 15: HTML report rendering (app/reporting/report_renderer.py).
+# Already an installed transitive dependency of fastapi/starlette's
+# optional templating support - pinned explicitly here now that it is
+# a direct import, not just a transitive one.
+jinja2==3.1.6
+
+# Stage 2: PCAP/PCAPNG parsing. Chosen over PyShark to avoid an
+# external tshark binary/PATH dependency on Windows - see
+# docs/DECISION_LOG.md ADR-001.
+scapy==2.6.1
