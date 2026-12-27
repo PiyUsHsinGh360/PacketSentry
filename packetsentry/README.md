@@ -13,32 +13,15 @@ protocol analysis, behavioral heuristics, and evidence correlation.
 
 ## Current status
 
-**Stage 23 of the development roadmap.** Backend is feature-complete
-through Stage 17 (ingestion → detection → correlation → risk scoring
-→ API → HTML reporting → an internal evaluation harness), audited and
-hardened, with a 501-test suite confirmed locally by the developer —
-unchanged since Stage 17. The frontend has progressed through Stage 22
-(sidebar + top bar shell, a findings workspace with filtering/sorting,
-and a full per-finding evidence/investigation view) and Stage 23
-(responsive + robustness hardening — an off-canvas nav drawer below
-the `lg` breakpoint, narrow-viewport layout fixes, and a systematic
-technical-string overflow audit):
+This Windows development prototype serves five views. Overview summarizes
+session activity, Analyze accepts a capture, and Findings displays evidence
+from the session. Reports generates HTML from a separate upload. Evaluation
+runs the built-in synthetic examples. Refreshing the page clears session history.
 
-- A working backend (`GET /api/health`, `POST /api/v1/analyze`,
-  `POST /api/v1/analyze/report`) and a frontend application shell
-  (sidebar + top bar) with two functional pages — Overview (backend
-  status) and Analyze (upload a capture, see real findings with a
-  full evidence/investigation view) — plus honest "not yet available"
-  placeholders for Findings, Reports, and Evaluation.
-- A reusable design system (Card, Button, Badge, SeverityBadge,
-  StatusIndicator, PageContainer, EmptyState, Spinner, Alert) with the
-  full color/spacing/typography token set, now responsive across
-  desktop, laptop, tablet, and narrow/mobile widths.
-- No findings persistence, report consumption in the frontend, or
-  MITRE ATT&CK mapping yet — those are future stages.
-
-See `docs/PROJECT_STATE.md` for the exact current state and
-`docs/DEVELOPMENT_LOG.md` for stage-by-stage history.
+The backend exposes GET /api/health, POST /api/v1/analyze,
+POST /api/v1/analyze/report and GET /api/v1/evaluation.
+See the [Windows baseline](docs/architecture/BASELINE.md) for verified
+versions, test commands and environment limits.
 
 ## Planned capabilities
 
@@ -55,7 +38,7 @@ See `docs/PROJECT_STATE.md` for the exact current state and
 - An investigation dashboard, finding detail pages, network view, and
   JSON/HTML/PDF reporting
 
-## Architecture overview
+## Planned architecture
 
 ```
 PCAP → Ingestion → Normalization → Flow Reconstruction → Protocol
@@ -67,58 +50,40 @@ Correlation → Risk Scoring → Findings (SQLite)
 
 Full detail in `docs/ARCHITECTURE.md`.
 
-## Technology stack
+## Current technology stack
 
 | Layer | Technology |
 |---|---|
 | Backend | Python 3.11+, FastAPI, Pydantic |
 | Packet parsing | Scapy (streaming `PcapReader`) |
-| Data analysis | Pandas / NumPy (used only where genuinely needed) |
-| Database | SQLite |
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS |
-| Reporting | Jinja2 (HTML), built on top for PDF |
-
-## Development status
-
-Actively developed in staged increments (see `docs/PROJECT_STATE.md`
-for the current stage and `docs/CONTEXT_HANDOFF.md` for what a new
-development session needs to continue correctly).
+| Reporting | Jinja2 (HTML) |
 
 ## Running it locally
 
-### Backend
+Open two PowerShell windows in the packetsentry directory. For a fresh
+environment, use Python 3.12 to create the virtual environment and install
+requirements. Existing installations can start at the server command
+from the backend directory.
 
-```bash
-cd backend
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
+~~~powershell
+Set-Location backend
+py -3.12 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+~~~
 
-Verify: open `http://127.0.0.1:8000/api/health` — expect
-`{"status":"ok","service":"PacketSentry","version":"0.1.0"}`.
+Check the service in the second window. On a fresh checkout, run
+npm.cmd ci in frontend before starting Vite.
 
-Run tests:
+~~~powershell
+Invoke-RestMethod http://127.0.0.1:8000/api/health
+Set-Location frontend
+npm.cmd run dev
+~~~
 
-```bash
-cd backend
-pytest
-```
-
-Expect 501 passed.
-
-### Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open the URL Vite prints (default `http://localhost:5173`). With the
-backend running, the header should show "Connected"; if the backend
-isn't running, it shows "Unavailable" with guidance to start it.
+Open http://localhost:5173. From `backend`, run
+`.venv/Scripts/python.exe -m pytest -q`. The PS-001 baseline collected 509 tests.
 
 ## Disclaimer
 
