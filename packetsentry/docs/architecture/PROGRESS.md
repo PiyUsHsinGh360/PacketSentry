@@ -24,3 +24,12 @@ Next action — Write FINAL_ARCHITECTURE.md with typed boundaries and migration 
 Consulted (cumulative with earlier checkpoints) — backend/app/{api/routes_analyze.py,api/schemas.py,analysis/analysis_model.py,reporting/report_renderer.py}, frontend/src/{App.tsx,pages/Analyze.tsx,pages/Reports.tsx}.
 
 Next action — Write docs/roadmap/ROADMAP.md with remaining days and review gates.
+## Step 3 — done
+
+- Assume three elapsed days including planning, pending actual start date.
+- Use days 22–23 as buffer and protect days 24–30.
+- Freeze the export path before independent evaluation.
+
+Consulted (cumulative with earlier checkpoints) — review schedule in docs/review/INDEPENDENT_REVIEW.md and Stage 3 decisions.
+
+Next action — Write only WP-PS-001, WP-PS-002 and WP-PS-003 under docs/roadmap/packages.
