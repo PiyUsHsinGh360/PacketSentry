@@ -33,3 +33,12 @@ Next action — Write docs/roadmap/ROADMAP.md with remaining days and review gat
 Consulted (cumulative with earlier checkpoints) — review schedule in docs/review/INDEPENDENT_REVIEW.md and Stage 3 decisions.
 
 Next action — Write only WP-PS-001, WP-PS-002 and WP-PS-003 under docs/roadmap/packages.
+## Step 4 — done
+
+- PS-001 verifies the ordinary baseline before any fixture edit.
+- PS-002 tests stale callbacks and byte binding first.
+- PS-003 rejects records exceeding 65,535 captured bytes and reconciles frame identity.
+
+Consulted (cumulative with earlier checkpoints) — backend/tests/test_normalization_service.py, backend/app/ingestion/{validators,pcap_reader}.py, backend/app/normalization/service.py, frontend/src/session/types.ts, frontend/package.json.
+
+Next action — Stop at planning. On later implementation authorization, reconcile the project start date and open docs/roadmap/packages/WP-PS-001.md.
