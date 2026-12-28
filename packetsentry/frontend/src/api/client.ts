@@ -54,7 +54,7 @@ export class NetworkError extends Error {
   readonly cause?: unknown;
 
   constructor(cause: unknown) {
-    super("Could not reach the PacketSentry backend.");
+    super("Could not reach the FORENSICQ backend.");
     this.name = "NetworkError";
     this.cause = cause;
   }

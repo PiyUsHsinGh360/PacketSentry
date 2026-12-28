@@ -76,7 +76,7 @@ CATEGORY_LIMITATIONS: dict[str, str] = {
         "equally periodic."
     ),
     "credential_access": (
-        "Connection-metadata only - PacketSentry performs no payload "
+        "Connection-metadata only - FORENSICQ performs no payload "
         "inspection and cannot confirm an authentication protocol was "
         "used or its outcome."
     ),

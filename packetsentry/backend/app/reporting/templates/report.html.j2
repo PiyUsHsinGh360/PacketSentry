@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PacketSentry Report — {{ filename }}</title>
+<title>FORENSICQ Report — {{ filename }}</title>
 <style>
   :root {
     --info: #6b7280; --low: #2563eb; --medium: #b45309;
@@ -36,7 +36,7 @@
 </head>
 <body>
 
-<h1>PacketSentry Investigation Report</h1>
+<h1>FORENSICQ Investigation Report</h1>
 <div class="meta">
   Capture: <strong>{{ filename }}</strong>
   {% if result.input.capture_format %}({{ result.input.capture_format }}){% endif %}
@@ -66,7 +66,7 @@
     <tr><th>Malformed packets skipped</th><td>{{ result.statistics.malformed_packets_skipped }}</td></tr>
     <tr><th>Flows reconstructed</th><td>{{ result.statistics.flow_count }}</td></tr>
     <tr><th>ARP observations</th><td>{{ result.statistics.arp_observation_count }}</td></tr>
-    <tr><th>Hosts observed</th><td>{{ result.statistics.host_count }}</td></tr>
+    <tr><th>IP flow endpoints (unique IPs)</th><td>{{ result.statistics.host_count }}</td></tr>
     <tr><th>Analysis windows</th><td>{{ result.statistics.window_count }}</td></tr>
     <tr><th>Raw detections</th><td>{{ result.statistics.raw_detection_count }}</td></tr>
     <tr><th>Correlated findings</th><td>{{ result.statistics.correlated_finding_count }}</td></tr>
@@ -77,8 +77,7 @@
 
   {% if result.findings|length == 0 %}
     <p class="empty-state">
-      No findings were produced for this capture. This is a normal,
-      honest outcome — not every capture contains suspicious activity.
+      No findings were produced. Check processing counts and detector errors before drawing conclusions.
     </p>
   {% else %}
     {% for f in result.findings %}
@@ -97,9 +96,9 @@
         {% if f.primary_host %}<tr><th>Primary host</th><td>{{ f.primary_host }}</td></tr>{% endif %}
         {% if f.affected_hosts %}<tr><th>Affected hosts</th><td>{{ f.affected_hosts|join(', ') }}</td></tr>{% endif %}
         {% if f.affected_flow_keys %}<tr><th>Affected flows</th><td>{{ f.affected_flow_keys|join(', ') }}</td></tr>{% endif %}
-        <tr><th>Evidence packet indices</th><td>{{ f.evidence_packet_indices|length }} packet(s)</td></tr>
+        <tr><th>Evidence packet indices</th><td>{{ f.evidence_packet_indices|join(', ') or 'None' }} (zero-based)</td></tr>
         {% if f.observed_at_range[0] is not none or f.observed_at_range[1] is not none %}
-        <tr><th>Observed time range</th><td>{{ f.observed_at_range[0] }} – {{ f.observed_at_range[1] }}</td></tr>
+        <tr><th>Detection timestamps (Unix seconds)</th><td>{{ f.observed_at_range[0] }} – {{ f.observed_at_range[1] }}</td></tr>
         {% endif %}
       </table>
 
@@ -146,7 +145,7 @@
   <table>
     <tr><th>Detector</th><th>Error type</th><th>Message</th></tr>
     {% for e in result.detector_errors %}
-    <tr><td>{{ e.detector_id }}</td><td>{{ e.error_type }}</td><td>{{ e.message }}</td></tr>
+    <tr><td>{{ e.detector_id }}</td><td>{{ e.error_type }}</td><td>Detector unavailable for this run.</td></tr>
     {% endfor %}
   </table>
   {% endif %}
@@ -160,7 +159,7 @@
   describe observed network behavior only — this report makes no claim
   of confirmed compromise, attacker identity, or malware presence
   beyond what is stated explicitly above. Generated entirely offline
-  by PacketSentry; no external service was contacted while producing
+  by FORENSICQ; no external service was contacted while producing
   this document.
 </p>
 

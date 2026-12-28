@@ -25,36 +25,13 @@ type ReportState =
   | { kind: "success"; blob: Blob; sourceFilename: string }
   | { kind: "error"; title: string; detail: string };
 
-/**
- * Report generation entry point: select a capture, submit it to
- * `POST /api/v1/analyze/report`, and safely preview/download the
- * resulting HTML report.
- *
- * Mirrors `Analyze.tsx`'s `NetworkError`/`ApiError`/unknown error
- * branching exactly (same backend contract, same failure modes - see
- * `api/report.ts`), but is otherwise a distinct workflow: this page
- * generates and displays a REPORT, not findings, and - unlike
- * `Analyze.tsx`, whose input card stays visible after a result so the
- * next capture can be queued immediately - deliberately replaces the
- * generator with the generated report until "Generate another" is
- * pressed. A report is a single artifact meant to be reviewed/
- * downloaded before starting a new one, not a running list the way
- * findings are.
- *
- * Stage 24's session findings state (`App.tsx`'s `sessionAnalyses`) is
- * untouched by this page - a generated report is never added to it,
- * and this page reads nothing from it. Report state lives ENTIRELY
- * here, locally, exactly as long as this component stays mounted -
- * no persistence, no session-wide store, by design (see
- * `docs/PROJECT_STATE.md`'s Stage 25 entry). Navigating away from
- * Reports and back starts fresh, the same way `Analyze.tsx` already
- * behaves for its own result.
- */
-export function Reports() {
+// Selecting a report input clears the workspace. The report is a separate run.
+export function Reports({ onSelectionChange }: { onSelectionChange: () => void }) {
   const [file, setFile] = useState<File | null>(null);
   const [state, setState] = useState<ReportState>({ kind: "idle" });
 
   function selectFile(next: File | null) {
+    onSelectionChange();
     setFile(next);
     setState({ kind: "idle" });
   }
@@ -70,7 +47,7 @@ export function Reports() {
         setState({
           kind: "error",
           title: "Could not reach the backend",
-          detail: "Make sure the PacketSentry backend is running, then try again.",
+          detail: "Make sure the FORENSICQ backend is running, then try again.",
         });
       } else if (error instanceof ApiError) {
         setState({
@@ -200,7 +177,7 @@ export function Reports() {
                 <span className="h-2.5 w-2.5 rounded-full bg-severity-medium/60" aria-hidden="true" />
                 <span className="h-2.5 w-2.5 rounded-full bg-state-success/60" aria-hidden="true" />
                 <p className="ml-2 truncate text-xs text-text-muted">
-                  Report preview &middot; sandboxed, isolated from PacketSentry
+                  Report preview &middot; sandboxed, isolated from FORENSICQ
                 </p>
               </div>
               <ReportPreview blob={state.blob} filename={state.sourceFilename} />

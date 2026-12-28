@@ -36,7 +36,7 @@ export function TopBar({ backend, navOpen, onToggleNav }: TopBarProps) {
         </button>
         <PacketSentryMark />
         <div className="min-w-0">
-          <h1 className="truncate text-[14px] font-semibold tracking-[-0.015em] text-[#eee7df]">PacketSentry</h1>
+          <h1 className="truncate text-[14px] font-semibold tracking-[-0.015em] text-[#eee7df]">FORENSICQ</h1>
           <p className="hidden text-[7px] uppercase tracking-[.16em] text-[#5f5855] sm:block">Offline security analysis</p>
         </div>
       </div>

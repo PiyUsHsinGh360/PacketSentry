@@ -26,7 +26,7 @@ from app.detection.detector_base import RawDetection
 
 
 class Severity(str, Enum):
-    """PacketSentry's internal prioritization tiers - derived
+    """FORENSICQ's internal prioritization tiers - derived
     mechanically from `risk_score` in exactly one place
     (`risk_scorer.score_to_severity`), never assigned independently by
     a detector or by hand. These do NOT carry universal cybersecurity

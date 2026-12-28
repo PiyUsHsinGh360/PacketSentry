@@ -43,3 +43,5 @@ data/*
 *.pcap
 *.pcapng
 reports/
+
+!frontend/src/reports/

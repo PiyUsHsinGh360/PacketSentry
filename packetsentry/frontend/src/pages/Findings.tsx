@@ -93,8 +93,8 @@ export function Findings({ analyses, onNavigate }: FindingsProps) {
             title="Findings"
           />
           <EmptyState
-            title="No analyses yet this session"
-            description="Findings will appear here once you analyze a capture. This view only reflects analyses run during the current browser session - it isn't saved anywhere and clears on refresh."
+            title="No current analysis"
+            description="Findings will appear here once you analyze a capture. Only the latest complete analysis is kept. Selecting another capture clears it."
             action={
               <Button type="button" onClick={() => onNavigate("analyze")}>
                 Go to Analyze
@@ -106,7 +106,7 @@ export function Findings({ analyses, onNavigate }: FindingsProps) {
     );
   }
 
-  const sessionNote = `${analyses.length === 1 ? "1 analysis" : `${analyses.length} analyses`} this session \u00b7 cleared on refresh, not saved anywhere.`;
+  const sessionNote = "Only the latest complete analysis is shown. Selecting a file or refreshing clears it.";
 
   return (
     <PageContainer>
@@ -143,10 +143,8 @@ export function Findings({ analyses, onNavigate }: FindingsProps) {
           <div className="lg:col-span-2">
             {allFindings.length === 0 ? (
               <EmptyState
-                title="No findings across this session"
-                description={`${
-                  analyses.length === 1 ? "The 1 analysis" : `All ${analyses.length} analyses`
-                } run this session completed without the detection engine flagging any suspicious behavior. This reflects only the captures analyzed so far - it is not a guarantee about network security in general.`}
+                title="No findings for this capture"
+                description="The detectors returned no findings. Activity outside their coverage may still be present."
               />
             ) : (
               <FindingsList

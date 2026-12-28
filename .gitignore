@@ -9,3 +9,7 @@
 
 # TypeScript build artifacts
 *.tsbuildinfo
+
+# Private working notes and local source snapshot
+/packetsentry/docs/
+/packetsentry/packetsentry-complete-repomix.xml

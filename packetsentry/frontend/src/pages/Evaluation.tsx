@@ -61,7 +61,7 @@ export function Evaluation({ analyses }: EvaluationProps) {
           setState({
             kind: "error",
             title: "Could not reach the backend",
-            detail: "Make sure the PacketSentry backend is running, then try again.",
+            detail: "Make sure the FORENSICQ backend is running, then try again.",
           });
         } else if (error instanceof ApiError) {
           setState({

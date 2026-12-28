@@ -169,7 +169,7 @@ export function Sidebar({ active, onNavigate, open, onClose }: SidebarProps) {
         ref={navRef}
         id={SIDEBAR_ID}
         aria-label="Primary"
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col gap-1 overflow-y-auto border-r border-surface-border/70 bg-surface-raised/90 px-3 py-5 backdrop-blur-md transition-transform duration-base md:static md:z-auto md:w-14 md:translate-x-0 md:items-center md:gap-0.5 md:overflow-y-visible md:border-r md:bg-[#0e0b14] md:px-0 md:pb-3 md:pt-1.5 ${
+        className={`fixed bottom-0 top-14 left-0 z-40 flex w-64 shrink-0 flex-col gap-1 overflow-y-auto border-r border-surface-border/70 bg-surface-raised/90 px-3 py-5 backdrop-blur-md transition-transform duration-base md:static md:z-auto md:w-14 md:translate-x-0 md:items-center md:gap-0.5 md:overflow-y-visible md:border-r md:bg-[#0e0b14] md:px-0 md:pb-3 md:pt-1.5 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >

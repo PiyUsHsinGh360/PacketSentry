@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { DragEvent } from "react";
 import { Card } from "../design-system/Card";
 import { Button } from "../design-system/Button";
@@ -31,17 +31,27 @@ type AnalyzeState =
 
 
 interface AnalyzeProps {
+  onSelectionChange: () => void;
   onAnalysisComplete?: (analysis: SessionAnalysis) => void;
   onNavigate?: (view: NavView) => void;
 }
 
-export function Analyze({ onAnalysisComplete, onNavigate }: AnalyzeProps) {
+function isPartial(result: AnalyzeResponse) {
+  return result.detector_errors.length > 0 || result.statistics.malformed_packets_skipped > 0;
+}
+
+export function Analyze({ onSelectionChange, onAnalysisComplete, onNavigate }: AnalyzeProps) {
   const [file, setFile] = useState<File | null>(null);
   const [state, setState] = useState<AnalyzeState>({ kind: "idle" });
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const request = useRef(0);
+  useEffect(() => () => { request.current += 1; }, []);
+
   function selectFile(next: File | null) {
+    request.current += 1;
+    onSelectionChange();
     setFile(next);
     setState({ kind: "idle" });
   }
@@ -55,10 +65,13 @@ export function Analyze({ onAnalysisComplete, onNavigate }: AnalyzeProps) {
 
   async function handleAnalyze() {
     if (!file) return;
+    const attempt = ++request.current;
     setState({ kind: "submitting" });
     try {
       const result = await analyzeCapture(file);
+      if (attempt !== request.current) return;
       setState({ kind: "success", result });
+      if (isPartial(result)) return;
       onAnalysisComplete?.({
         id: crypto.randomUUID(),
         filename: file.name,
@@ -66,12 +79,13 @@ export function Analyze({ onAnalysisComplete, onNavigate }: AnalyzeProps) {
         findings: result.findings,
       });
     } catch (error) {
+      if (attempt !== request.current) return;
       if (error instanceof NetworkError) {
         setState({
           kind: "error",
           title: "Could not reach the backend",
           detail:
-            "Make sure the PacketSentry backend is running, then try again.",
+            "Make sure the FORENSICQ backend is running, then try again.",
         });
       } else if (error instanceof ApiError) {
         setState({
@@ -118,7 +132,7 @@ export function Analyze({ onAnalysisComplete, onNavigate }: AnalyzeProps) {
               { key: "ready", label: "Select" },
               { key: "selected", label: "Selected" },
               { key: "analyzing", label: "Analyzing" },
-              { key: "complete", label: "Complete" },
+              { key: "complete", label: "Results" },
             ] as const
           ).map((step, index) => {
             const order = ["ready", "selected", "analyzing", "complete"];
@@ -245,7 +259,10 @@ export function Analyze({ onAnalysisComplete, onNavigate }: AnalyzeProps) {
               accept=".pcap,.pcapng"
               aria-label="Select a PCAP or PCAPNG capture file"
               className="focus-ring sr-only"
-              onChange={(event) => selectFile(event.target.files?.[0] ?? null)}
+              onChange={(event) => {
+                selectFile(event.target.files?.[0] ?? null);
+                event.target.value = "";
+              }}
             />
             </div>
           </div>
@@ -303,7 +320,7 @@ export function Analyze({ onAnalysisComplete, onNavigate }: AnalyzeProps) {
         <VisuallyHiddenStatus
           message={
             state.kind === "success"
-              ? `Analysis complete. ${state.result.statistics.finding_count} ${
+              ? `Analysis returned. ${state.result.statistics.finding_count} ${
                   state.result.statistics.finding_count === 1 ? "finding" : "findings"
                 }.`
               : ""
@@ -328,16 +345,15 @@ function AnalysisResult({
       <Card padding="sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <Badge tone="success">
-              <CheckCircleIcon className="h-3.5 w-3.5" />
-              Analysis complete
+            <Badge tone={isPartial(result) ? "warning" : "success"}>
+              {isPartial(result) ? "Partial results - available only on this page" : "Analysis complete"}
             </Badge>
             <span className="truncate font-data text-xs text-text-muted">
               {filename}
               {capture_format && <span className="text-text-muted"> &middot; {capture_format}</span>}
             </span>
           </div>
-          {onNavigate && statistics.finding_count > 0 && (
+          {!isPartial(result) && onNavigate && statistics.finding_count > 0 && (
             <Button
               type="button"
               variant="secondary"

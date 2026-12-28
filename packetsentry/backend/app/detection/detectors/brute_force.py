@@ -4,7 +4,7 @@ Brute Force Detector (Stage 10).
 Identifies repeated connection-attempt behavior CONSISTENT WITH brute
 force / credential-guessing activity against a service commonly
 associated with authentication. This is a CONNECTION-METADATA-ONLY
-heuristic - PacketSentry performs no application-layer/payload
+heuristic - FORENSICQ performs no application-layer/payload
 inspection anywhere in this architecture (see docs/ARCHITECTURE.md),
 so it cannot observe usernames, passwords, authentication banners, or
 success/failure indicators. It therefore NEVER claims:
@@ -134,7 +134,7 @@ class BruteForceDetector(Detector):
                 "one destination/port commonly associated with "
                 "authentication, consistent with POSSIBLE brute-force or "
                 "credential-guessing activity. Connection-metadata only - "
-                "PacketSentry performs no payload inspection anywhere in "
+                "FORENSICQ performs no payload inspection anywhere in "
                 "this architecture, so it cannot confirm an authentication "
                 "protocol was actually used, whether any attempt "
                 "succeeded, or that credentials were compromised."
@@ -243,7 +243,7 @@ class BruteForceDetector(Detector):
                 f"(average session duration {average_duration:.1f}s). This "
                 f"pattern is CONSISTENT WITH possible brute-force or "
                 f"credential-guessing activity, based on connection "
-                f"metadata only - PacketSentry does not inspect payload "
+                f"metadata only - FORENSICQ does not inspect payload "
                 f"content and cannot confirm that this traffic used an "
                 f"authentication protocol, or whether any attempt "
                 f"succeeded or failed. Burst span: {cluster_start:.1f}s to "

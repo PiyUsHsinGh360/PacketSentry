@@ -56,48 +56,6 @@ interface MetricCardProps {
   value: ReactNode;
   detail: string;
   accent?: string;
-  spark?: "findings" | "severity" | "detectors" | "time";
-}
-
-function SparkBars({ accent = "#8b5cf6" }: { accent?: string }) {
-  return (
-    <div className="flex h-11 items-end gap-1 opacity-70" aria-hidden="true">
-      {[14, 20, 12, 27, 18, 33, 24].map((height, index) => (
-        <span
-          key={index}
-          className="w-[3px] rounded-t-full"
-          style={{
-            height,
-            background: `linear-gradient(to top, ${accent}55, ${accent})`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-function SparkLine({ accent = "#8b5cf6" }: { accent?: string }) {
-  return (
-    <svg
-      viewBox="0 0 92 42"
-      className="h-11 w-24 opacity-80"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="overviewSpark" x1="0" x2="1">
-          <stop offset="0%" stopColor={accent} stopOpacity=".15" />
-          <stop offset="100%" stopColor={accent} stopOpacity=".9" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M1 35 C10 32, 12 35, 18 27 S27 31, 34 21 S42 24, 48 18 S57 21, 63 12 S72 17, 77 8 S84 11, 91 2"
-        fill="none"
-        stroke="url(#overviewSpark)"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 function MetricCard({
@@ -106,7 +64,6 @@ function MetricCard({
   value,
   detail,
   accent = "#9b7cff",
-  spark,
 }: MetricCardProps) {
   return (
     <div className="group relative min-h-[106px] overflow-hidden rounded-xl border border-white/[0.09] bg-[#0f0d1b]/95 px-4 py-3.5 shadow-[0_14px_35px_rgba(0,0,0,.22)] transition-all duration-300 hover:-translate-y-[1px] hover:border-violet-400/30 hover:bg-[#121021]">
@@ -147,21 +104,6 @@ function MetricCard({
           </p>
         </div>
 
-        {spark === "findings" && <SparkLine accent={accent} />}
-        {spark === "severity" && <SparkBars accent="#ef4444" />}
-        {spark === "detectors" && <SparkBars accent="#8b5cf6" />}
-        {spark === "time" && (
-          <div className="opacity-40">
-            <div className="grid grid-cols-4 gap-1">
-              {Array.from({ length: 16 }).map((_, index) => (
-                <span
-                  key={index}
-                  className="h-1 w-1 rounded-full bg-violet-300"
-                />
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
@@ -588,7 +530,6 @@ export function Overview({
                     } this session`
               }
               accent="#a855f7"
-              spark="findings"
             />
           </div>
 
@@ -619,7 +560,6 @@ export function Overview({
                   : "No findings this session"
               }
               accent={highestSeverity ? SEVERITY_HEX[highestSeverity] : "#7d748f"}
-              spark="severity"
             />
           </div>
 
@@ -630,7 +570,6 @@ export function Overview({
               value={`${activeCount} / ${totalDetectors}`}
               detail={`${coveragePercent}% of detectors`}
               accent="#8b5cf6"
-              spark="detectors"
             />
           </div>
 
@@ -638,14 +577,13 @@ export function Overview({
             <MetricCard
               icon={ClockIcon}
               label="Last analysis"
-              value={latest ? formatSessionTime(latest.analyzedAt) : "â€”"}
+              value={latest ? formatSessionTime(latest.analyzedAt) : "—"}
               detail={
                 latest
                   ? new Date(latest.analyzedAt).toLocaleDateString()
                   : "Nothing analyzed yet"
               }
               accent="#8b7cf6"
-              spark="time"
             />
           </div>
         </div>
@@ -659,10 +597,10 @@ export function Overview({
               action={
                 <button
                   type="button"
+                  onClick={() => onNavigate("findings")}
                   className="flex h-9 items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.025] px-3 text-[10px] text-[#b3adbf] transition-colors hover:bg-white/[0.05] hover:text-white"
                 >
-                  Findings
-                  <ChevronDownIcon className="h-3 w-3" />
+                  View findings
                 </button>
               }
             />
@@ -673,7 +611,7 @@ export function Overview({
 
             {allFindings.length === 0 && (
               <p className="absolute bottom-3 left-0 right-0 text-center text-[9px] text-[#5f596d]">
-                No findings yet â€” analyze a capture to populate detection activity.
+                No findings yet — analyze a capture to populate detection activity.
               </p>
             )}
           </Panel>
@@ -681,7 +619,7 @@ export function Overview({
           <Panel className="ps-enter ps-delay-2 h-[276px] p-4">
             <PanelTitle
               icon={OverviewIcon}
-              title="Detection Coverage"
+              title="Detector Activity"
             />
 
             <div className="mt-2 flex items-center justify-center gap-4">
@@ -721,7 +659,7 @@ export function Overview({
 
             <div className="mt-2">
               <div className="mb-1.5 flex justify-between text-[8px] uppercase tracking-[.1em] text-[#5e586d]">
-                <span>Coverage</span>
+                <span>Triggered</span>
                 <span>{coveragePercent}%</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-[#242036]">
@@ -871,9 +809,9 @@ export function Overview({
                   </p>
                   <p className="mt-1 text-[9px] text-[#70697d]">
                     {new Date(latest.analyzedAt).toLocaleDateString()}{" "}
-                    <span className="px-1.5">â€¢</span>
+                    <span className="px-1.5">•</span>
                     {formatSessionTime(latest.analyzedAt)}
-                    <span className="px-1.5">â€¢</span>
+                    <span className="px-1.5">•</span>
                     {latest.findings.length}{" "}
                     {latest.findings.length === 1 ? "finding" : "findings"}
                   </p>

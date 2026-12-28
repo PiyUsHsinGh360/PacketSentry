@@ -65,7 +65,7 @@ class ArpSpoofingDetector(Detector):
                 "confirmed spoofing, interception, or MITM impact. "
                 "Legitimate causes (DHCP reassignment, VM migration, "
                 "failover, duplicate IP misconfiguration) can produce the "
-                "same evidence; PacketSentry cannot distinguish these from "
+                "same evidence; FORENSICQ cannot distinguish these from "
                 "passive capture data alone."
             ),
             required_feature_scopes=["flow"],
@@ -187,7 +187,7 @@ class ArpSpoofingDetector(Detector):
                 f"is evidence of a CONFLICTING mapping, not confirmed "
                 f"spoofing - legitimate causes include DHCP reassignment, "
                 f"VM migration, failover, or duplicate IP configuration. "
-                f"PacketSentry cannot confirm attacker identity, "
+                f"FORENSICQ cannot confirm attacker identity, "
                 f"interception, or actual traffic capture from this "
                 f"evidence alone."
             ),

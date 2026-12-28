@@ -124,6 +124,6 @@ def _build_explanation(
         f"{len(correlated_finding.detections)} detection(s) "
         f"({', '.join(detector_ids)}). {correlated_finding.explanation} "
         f"Score reflects observed behavioral evidence strength via "
-        f"PacketSentry's internal heuristic prioritization model; it is "
+        f"FORENSICQ's internal heuristic prioritization model; it is "
         f"NOT a probability of compromise, malware, or attacker success."
     )
