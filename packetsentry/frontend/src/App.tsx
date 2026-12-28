@@ -18,16 +18,22 @@ function App() {
   useEffect(() => {
     let cancelled = false;
 
-    fetchHealth()
-      .then((health) => {
+    let timer: number;
+    async function refreshHealth() {
+      try {
+        const health = await fetchHealth();
         if (!cancelled) setBackend({ kind: "connected", health });
-      })
-      .catch(() => {
+      } catch {
         if (!cancelled) setBackend({ kind: "unavailable" });
-      });
+      } finally {
+        if (!cancelled) timer = window.setTimeout(refreshHealth, 10000);
+      }
+    }
 
+    void refreshHealth();
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, []);
 

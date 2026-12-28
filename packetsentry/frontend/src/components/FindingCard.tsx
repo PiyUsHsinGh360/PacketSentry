@@ -172,7 +172,7 @@ export const FindingCard = memo(function FindingCard({
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-2.5">
-          <div className="w-[4.5rem] rounded-lg bg-black/30 px-2 py-1.5 text-right">
+          <div className="w-[4.5rem] rounded-lg bg-surface-sunken px-2 py-1.5 text-right">
             <p className="text-[9px] uppercase tracking-wide text-text-muted">Priority</p>
             <p className="font-data text-base font-semibold leading-none text-text-primary">
               {finding.risk_score}

@@ -169,7 +169,7 @@ export function Sidebar({ active, onNavigate, open, onClose }: SidebarProps) {
         ref={navRef}
         id={SIDEBAR_ID}
         aria-label="Primary"
-        className={`fixed bottom-0 top-14 left-0 z-40 flex w-64 shrink-0 flex-col gap-1 overflow-y-auto border-r border-surface-border/70 bg-surface-raised/90 px-3 py-5 backdrop-blur-md transition-transform duration-base md:static md:z-auto md:w-14 md:translate-x-0 md:items-center md:gap-0.5 md:overflow-y-visible md:border-r md:bg-[#0e0b14] md:px-0 md:pb-3 md:pt-1.5 ${
+        className={`fixed bottom-0 top-14 left-0 z-40 flex w-64 shrink-0 flex-col gap-1 overflow-y-auto border-r border-surface-border/70 bg-surface-raised/90 px-3 py-5 backdrop-blur-md transition-transform duration-base md:static md:z-auto md:w-16 md:translate-x-0 md:items-center md:gap-0.5 md:overflow-y-visible md:border-r md:bg-white md:px-0 md:pb-3 md:pt-4 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -202,7 +202,7 @@ export function Sidebar({ active, onNavigate, open, onClose }: SidebarProps) {
               className={`focus-ring group relative flex items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-[background-color,color] duration-base active:scale-[0.98] md:h-10 md:w-10 md:justify-center md:rounded-[10px] md:p-0 ${
                 isActive
                   ? "bg-gradient-to-r from-accent-violet/20 to-accent/10 text-text-primary md:bg-accent-violet/15 md:text-accent-violet-bright md:hover:bg-accent-violet/20"
-                  : "text-text-secondary hover:bg-surface-elevated/70 hover:text-text-primary md:text-text-muted md:hover:bg-white/[0.04] md:hover:text-accent-violet-pale"
+                  : "text-text-secondary hover:bg-surface-elevated/70 hover:text-text-primary md:text-text-muted md:hover:bg-surface-sunken md:hover:text-accent-violet-pale"
               }`}
             >
               {isActive && (

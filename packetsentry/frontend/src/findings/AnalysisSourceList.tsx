@@ -15,7 +15,7 @@ export function AnalysisSourceList({ analyses, variant = "wrap" }: AnalysisSourc
         {analyses.map((analysis) => (
           <div
             key={analysis.id}
-            className="rounded-xl bg-black/25 px-3 py-2"
+            className="rounded-xl bg-surface-sunken px-3 py-2"
           >
             <p className="break-all font-data text-xs text-text-primary">{analysis.filename}</p>
             <p className="mt-0.5 text-[10px] text-text-muted">

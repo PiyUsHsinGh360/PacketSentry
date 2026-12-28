@@ -18,7 +18,7 @@ export interface HealthResponse {
 export async function fetchHealth(): Promise<HealthResponse> {
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}/health`);
+    response = await fetch(`${API_BASE_URL}/health`, { signal: AbortSignal.timeout(5000) });
   } catch (cause) {
     throw new NetworkError(cause);
   }

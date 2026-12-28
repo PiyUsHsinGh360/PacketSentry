@@ -62,7 +62,7 @@ export function Card({
 }: PropsWithChildren<CardProps>) {
   return (
     <div
-      className={`rounded-2xl border border-surface-border/70 bg-surface-raised/90 ${PADDING_STYLES[padding]} shadow-panel backdrop-blur-sm transition-[transform,box-shadow,border-color] duration-base ${
+      className={`rounded-xl border border-surface-border/70 bg-surface-raised ${PADDING_STYLES[padding]} shadow-panel backdrop-blur-sm transition-[transform,box-shadow,border-color] duration-base ${
         interactive
           ? "motion-safe:hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-panel-hover"
           : "hover:border-surface-border"

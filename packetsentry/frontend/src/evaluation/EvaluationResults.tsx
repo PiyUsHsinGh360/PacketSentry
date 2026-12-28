@@ -35,7 +35,7 @@ export function EvaluationResults({ detectorMetrics }: EvaluationResultsProps) {
     <div className="space-y-3">
       <Card padding="sm">
         <WidgetHeader icon={EvaluationIcon} title="F1 by detector" />
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-3 2xl:grid-cols-6">
           {detectorMetrics.map((metric) => (
             <div
               key={metric.detector_id}
@@ -71,7 +71,7 @@ export function EvaluationResults({ detectorMetrics }: EvaluationResultsProps) {
          * tabular per-row data, adapted from 3 columns to the
          * detector-metrics column set this page actually has.
          */}
-        <div className="mt-3 overflow-hidden overflow-x-auto rounded-xl bg-black/20">
+        <div className="mt-3 overflow-hidden overflow-x-auto rounded-xl bg-surface-sunken">
           <table className="w-full min-w-[480px] border-collapse text-sm">
             <caption className="sr-only">
               Precision, recall, and F1 score for each evaluated detector

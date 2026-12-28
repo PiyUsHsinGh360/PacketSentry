@@ -64,19 +64,6 @@ export function AppShell({
 
   return (
     <div className="relative flex h-screen flex-col overflow-x-hidden bg-surface">
-      {/*
-       * Stage 29: the atmospheric background layer - fixed behind
-       * every real panel (z-0, `aria-hidden`, `pointer-events-none`),
-       * never between the user and interactive content. See
-       * `.app-atmosphere` in `index.css` for the actual gradients;
-       * `motion-safe:animate-drift` is the layer's only motion and is
-       * a no-op under `prefers-reduced-motion`.
-       */}
-      <div
-        aria-hidden="true"
-        className="app-atmosphere pointer-events-none fixed inset-0 z-0 motion-safe:animate-drift"
-      />
-
       <a
         href="#main-content"
         className="focus-ring sr-only rounded bg-surface-elevated px-4 py-2 text-sm font-medium text-text-primary focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50"

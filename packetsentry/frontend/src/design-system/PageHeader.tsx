@@ -47,7 +47,7 @@ export function PageHeader({
             {title}
           </SectionHeader>
           {description && (
-            <p className="mt-1.5 max-w-2xl text-sm text-text-secondary">
+            <p className="mt-1.5 max-w-2xl break-words text-sm text-text-secondary">
               {description}
             </p>
           )}

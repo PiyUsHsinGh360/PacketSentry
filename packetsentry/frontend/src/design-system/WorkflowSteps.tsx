@@ -42,12 +42,12 @@ export function WorkflowSteps({ steps, columns = 1 }: WorkflowStepsProps) {
               <button
                 type="button"
                 onClick={step.onClick}
-                className="focus-ring flex w-full items-center gap-2 rounded-xl bg-black/25 px-2.5 py-2 text-left transition-colors duration-base hover:bg-black/40"
+                className="focus-ring flex w-full items-center gap-2 rounded-xl bg-surface-sunken px-2.5 py-2 text-left transition-colors duration-base hover:bg-surface-elevated"
               >
                 {content}
               </button>
             ) : (
-              <div className="flex items-center gap-2 rounded-xl bg-black/25 px-2.5 py-2">
+              <div className="flex items-center gap-2 rounded-xl bg-surface-sunken px-2.5 py-2">
                 {content}
               </div>
             )}

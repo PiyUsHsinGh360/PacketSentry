@@ -84,7 +84,7 @@ export function EvaluationLatestAnalysis({ analyses }: EvaluationLatestAnalysisP
               (severity) => (
                 <div
                   key={severity}
-                  className="flex items-center justify-between rounded-lg bg-black/25 px-2.5 py-1.5 text-xs"
+                  className="flex items-center justify-between rounded-lg bg-surface-sunken px-2.5 py-1.5 text-xs"
                 >
                   <span className="flex items-center gap-2">
                     <span
@@ -108,7 +108,7 @@ export function EvaluationLatestAnalysis({ analyses }: EvaluationLatestAnalysisP
             {firedDetectors.map((detectorId) => (
               <div
                 key={detectorId}
-                className="flex items-center justify-between rounded-lg bg-black/25 px-2.5 py-1.5 text-xs"
+                className="flex items-center justify-between rounded-lg bg-surface-sunken px-2.5 py-1.5 text-xs"
               >
                 <span className="truncate text-text-secondary">
                   {formatDetectorId(detectorId)}

@@ -14,9 +14,9 @@ function PacketSentryMark() {
       <svg viewBox="0 0 36 36" className="h-8 w-8" fill="none">
         <defs>
           <linearGradient id="ps-logo-gradient" x1="4" y1="4" x2="32" y2="32">
-            <stop offset="0%" stopColor="#a75a29" />
-            <stop offset="55%" stopColor="#d18a38" />
-            <stop offset="100%" stopColor="#edb04c" />
+            <stop offset="0%" stopColor="#073856" />
+            <stop offset="55%" stopColor="#00766f" />
+            <stop offset="100%" stopColor="#19ab99" />
           </linearGradient>
         </defs>
         <path d="M18 2.8 31.5 8v10.8c0 7.3-5.1 12.3-13.5 15C9.6 31.1 4.5 26.1 4.5 18.8V8L18 2.8Z" fill="url(#ps-logo-gradient)" />
@@ -29,21 +29,21 @@ function PacketSentryMark() {
 
 export function TopBar({ backend, navOpen, onToggleNav }: TopBarProps) {
   return (
-    <header className="relative z-50 flex h-14 shrink-0 items-center justify-between border-b border-[#d8b27c]/[0.07] bg-[#0d0b0c]/96 px-4 shadow-[0_8px_30px_rgba(0,0,0,.2)] backdrop-blur-xl sm:px-5">
+    <header className="relative z-50 flex h-14 shrink-0 items-center justify-between border-b border-surface-border bg-white px-4 shadow-panel backdrop-blur-xl sm:px-5">
       <div className="flex min-w-0 items-center gap-2.5">
-        <button type="button" onClick={onToggleNav} aria-expanded={navOpen} aria-controls={SIDEBAR_ID} aria-label={navOpen ? "Close navigation" : "Open navigation"} className="rounded-md p-1.5 text-[#756d69] transition-colors hover:bg-white/[0.04] hover:text-[#eee7df] focus:outline-none focus:ring-2 focus:ring-[#d98a3a]/35 md:hidden">
+        <button type="button" onClick={onToggleNav} aria-expanded={navOpen} aria-controls={SIDEBAR_ID} aria-label={navOpen ? "Close navigation" : "Open navigation"} className="rounded-md p-1.5 text-text-secondary transition-colors hover:bg-white/[0.04] hover:text-text-primary focus:outline-none focus:ring-2 focus:ring-[#d98a3a]/35 md:hidden">
           {navOpen ? <CloseIcon className="h-5 w-5" /> : <MenuIcon className="h-5 w-5" />}
         </button>
         <PacketSentryMark />
         <div className="min-w-0">
-          <h1 className="truncate text-[14px] font-semibold tracking-[-0.015em] text-[#eee7df]">FORENSICQ</h1>
-          <p className="hidden text-[7px] uppercase tracking-[.16em] text-[#5f5855] sm:block">Offline security analysis</p>
+          <h1 className="truncate text-[14px] font-semibold tracking-[-0.015em] text-text-primary">FORENSICQ</h1>
+          <p className="hidden text-[9px] uppercase tracking-[.16em] text-text-muted sm:block">Offline security analysis</p>
         </div>
       </div>
 
       <div className="flex shrink-0 items-center">
-        <div className="flex h-8.5 items-center gap-2 rounded-full border border-[#d8b27c]/[0.09] bg-white/[0.018] px-3.5 shadow-[inset_0_0_18px_rgba(255,255,255,.01)]">
-          <span className="text-[8px] font-medium uppercase tracking-[.13em] text-[#6c6562]">Backend</span>
+        <div className="flex h-8 items-center gap-2 rounded-full border border-surface-border bg-surface px-3.5 shadow-[inset_0_0_18px_rgba(255,255,255,.01)]">
+          <span className="text-[10px] font-medium uppercase tracking-[.13em] text-text-secondary">Backend</span>
           {backend.kind === "loading" && <StatusIndicator status="loading" />}
           {backend.kind === "connected" && <StatusIndicator status="connected" />}
           {backend.kind === "unavailable" && <StatusIndicator status="unavailable" />}

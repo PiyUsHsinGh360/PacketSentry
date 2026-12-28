@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="690" viewBox="0 0 1080 690" role="img" aria-labelledby="title desc">
+<title id="title">FORENSICQ • Local capture analysis</title>
+<desc id="desc">An untrusted capture crosses the loopback HTTP boundary into FastAPI. Packets and flows supply detector features. The API returns findings or an HTML report to the browser.</desc>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#6bdac9" d="M0 0L6 3L0 6Z"/></marker></defs>
+<rect width="1080" height="690" rx="20" fill="#101320"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f4f6ff">
+<text x="36" y="48" font-size="28" font-weight="700">FORENSICQ</text>
+<text x="1040" y="46" font-size="18" fill="#aebed6" text-anchor="end">LOCAL ANALYSIS   /   ONE UPLOAD PER REQUEST</text>
+<rect x="345" y="80" width="700" height="576" rx="16" fill="#131e2d" stroke="#6bdac9" stroke-dasharray="7 6"/>
+<text x="380" y="120" font-size="18" fill="#6bdac9">PYTHON PROCESS   /   127.0.0.1:8000</text>
+<text x="36" y="120" font-size="18" fill="#ffc181">BROWSER   /   :5173</text>
+<g transform="translate(36 150)"><rect width="276" height="122" rx="12" fill="#302537" stroke="#a17b67"/>
+<text x="18" y="35" fill="#ffc181" font-size="21" font-weight="600">Untrusted file</text>
+<text x="18" y="71" font-size="19">PCAP or PCAPNG<tspan x="18" dy="26">React file picker</tspan></text></g>
+<g transform="translate(380 150)"><rect width="276" height="122" rx="12" fill="#1d3044" stroke="#395875"/>
+<text x="18" y="35" fill="#86eadc" font-size="21" font-weight="600">01   FastAPI</text>
+<text x="18" y="71" font-size="19">Multipart upload<tspan x="18" dy="26">Temporary file + checks</tspan></text></g>
+<g transform="translate(735 150)"><rect width="276" height="122" rx="12" fill="#1d3044" stroke="#395875"/>
+<text x="18" y="35" fill="#86eadc" font-size="21" font-weight="600">02   Scapy</text>
+<text x="18" y="71" font-size="19">Decode frames<tspan x="18" dy="26">Normalize packets</tspan></text></g>
+<g transform="translate(735 325)"><rect width="276" height="122" rx="12" fill="#1d3044" stroke="#395875"/>
+<text x="18" y="35" fill="#86eadc" font-size="21" font-weight="600">03   Reconstruction</text>
+<text x="18" y="71" font-size="19">Bidirectional flows<tspan x="18" dy="26">Separate ARP records</tspan></text></g>
+<g transform="translate(380 325)"><rect width="276" height="122" rx="12" fill="#1d3044" stroke="#395875"/>
+<text x="18" y="35" fill="#86eadc" font-size="21" font-weight="600">04   Features</text>
+<text x="18" y="71" font-size="19">Flow, host, window<tspan x="18" dy="26">and ARP statistics</tspan></text></g>
+<g transform="translate(380 500)"><rect width="276" height="122" rx="12" fill="#1d3044" stroke="#395875"/>
+<text x="18" y="35" fill="#86eadc" font-size="21" font-weight="600">05   Detection</text>
+<text x="18" y="71" font-size="19">Six rule-based detectors<tspan x="18" dy="26">Evidence correlation</tspan></text></g>
+<g transform="translate(735 500)"><rect width="276" height="122" rx="12" fill="#1d3044" stroke="#395875"/>
+<text x="18" y="35" fill="#86eadc" font-size="21" font-weight="600">06   Priority</text>
+<text x="18" y="71" font-size="19">Heuristic scoring<tspan x="18" dy="26">Findings + evidence</tspan></text></g>
+<g transform="translate(36 325)"><rect width="276" height="122" rx="12" fill="#302537" stroke="#a17b67"/>
+<text x="18" y="35" fill="#ffc181" font-size="21" font-weight="600">API response</text>
+<text x="18" y="71" font-size="19">JSON analysis or<tspan x="18" dy="26">Jinja2 HTML report</tspan></text></g>
+<g transform="translate(36 500)"><rect width="276" height="122" rx="12" fill="#302537" stroke="#a17b67"/>
+<text x="18" y="35" fill="#ffc181" font-size="21" font-weight="600">React interface</text>
+<text x="18" y="71" font-size="19">Review findings or<tspan x="18" dy="26">preview and save HTML</tspan></text></g>
+<path d="M312 211H374" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M656 211H729" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M873 272V319" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M735 386H662" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M518 447V494" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M656 561H729" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M873 622V638H360V386H318" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M174 447V494" stroke="#6bdac9" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+</g></svg>

@@ -64,7 +64,7 @@ export function DonutChart({ segments, centerValue, centerLabel, size = 128 }: D
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-hidden="true">
-        <circle cx={center} cy={center} r={radius} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth={12} />
+        <circle cx={center} cy={center} r={radius} fill="none" stroke="#e4edf5" strokeWidth={12} />
         {arcs}
       </svg>
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">

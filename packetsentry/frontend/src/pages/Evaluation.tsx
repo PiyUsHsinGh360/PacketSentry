@@ -85,12 +85,12 @@ export function Evaluation({ analyses }: EvaluationProps) {
 
   return (
     <PageContainer>
-      <div className="space-y-3">
+      <div className="space-y-5">
         <PageHeader
           icon={EvaluationIcon}
           eyebrow="Engineering visibility"
           title="Evaluation"
-          description="Built-in labeled evaluation - precision, recall, and F1 for each detector against a fixed corpus - shown alongside your latest real PCAP analysis. Read-only engineering QA visibility; nothing on this page changes any detector."
+          description="Precision, recall and F1 on built-in synthetic scenarios. Your capture is shown separately for context."
         />
 
         {state.kind === "loading" && (
@@ -111,15 +111,15 @@ export function Evaluation({ analyses }: EvaluationProps) {
         )}
 
         {state.kind === "success" && state.report.detector_metrics.length > 0 && (
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-4">
-            <div className="flex min-w-0 flex-col gap-3 lg:col-span-1">
+          <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(220px,1fr)_minmax(0,2.65fr)_minmax(235px,1fr)]">
+            <div className="flex min-w-0 flex-col gap-4">
               <EvaluationContext report={state.report} />
               <EvaluationLatestAnalysis analyses={analyses} />
             </div>
-            <div className="min-w-0 lg:col-span-2">
+            <div className="order-first xl:order-none min-w-0">
               <EvaluationResults detectorMetrics={state.report.detector_metrics} />
             </div>
-            <div className="flex min-w-0 flex-col gap-3 lg:col-span-1">
+            <div className="flex min-w-0 flex-col gap-4">
               <EvaluationMethodology />
               <EvaluationLimitations />
             </div>

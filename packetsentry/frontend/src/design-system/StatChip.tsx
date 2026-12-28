@@ -24,7 +24,7 @@ interface StatChipProps {
 export function StatChip({ label, value, icon: Icon, className = "" }: StatChipProps) {
   return (
     <div
-      className={`flex items-center gap-2.5 rounded-xl border border-surface-border/70 bg-black/25 px-3 py-2.5 ${className}`}
+      className={`flex items-center gap-2.5 rounded-xl border border-surface-border/70 bg-surface-sunken px-3 py-2.5 ${className}`}
     >
       {Icon && (
         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-accent-violet/25 to-accent-fuchsia/15 text-accent-violet-bright">

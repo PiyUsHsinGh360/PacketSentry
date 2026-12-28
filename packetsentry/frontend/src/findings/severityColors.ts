@@ -25,11 +25,11 @@ export const SEVERITY_LABEL: Record<Severity, string> = {
 
 /** Matches `tailwind.config.js`'s `severity.*` token values exactly. */
 export const SEVERITY_HEX: Record<Severity, string> = {
-  CRITICAL: "#dc4a4a",
-  HIGH: "#e0813f",
-  MEDIUM: "#dcb646",
-  LOW: "#4f8dfd",
-  INFO: "#6b7488",
+  CRITICAL: "#b92246",
+  HIGH: "#b54512",
+  MEDIUM: "#875904",
+  LOW: "#1663af",
+  INFO: "#53657a",
 };
 
 export const SEVERITY_DOT: Record<Severity, string> = {

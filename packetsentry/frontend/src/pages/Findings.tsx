@@ -110,7 +110,7 @@ export function Findings({ analyses, onNavigate }: FindingsProps) {
 
   return (
     <PageContainer>
-      <div className="space-y-3">
+      <div className="space-y-5">
         <PageHeader
           icon={FindingsIcon}
           eyebrow="Investigation workspace"
@@ -130,8 +130,8 @@ export function Findings({ analyses, onNavigate }: FindingsProps) {
           }
         />
 
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-4">
-          <div className="lg:col-span-1">
+        <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(220px,1fr)_minmax(0,2.65fr)_minmax(235px,1fr)]">
+          <div className="min-w-0">
             <Card padding="sm">
               <WidgetHeader icon={UploadIcon} title="Analyzed captures" />
               <div className="mt-3">
@@ -140,7 +140,7 @@ export function Findings({ analyses, onNavigate }: FindingsProps) {
             </Card>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="order-first xl:order-none min-w-0">
             {allFindings.length === 0 ? (
               <EmptyState
                 title="No findings for this capture"
@@ -154,7 +154,7 @@ export function Findings({ analyses, onNavigate }: FindingsProps) {
             )}
           </div>
 
-          <div className="flex flex-col gap-3 lg:col-span-1">
+          <div className="flex flex-col gap-4">
             <Card padding="sm">
               <WidgetHeader icon={FindingsIcon} title="Findings by severity" />
               <div className="mt-3 flex items-center gap-3">

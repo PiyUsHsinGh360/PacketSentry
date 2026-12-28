@@ -93,7 +93,7 @@ export function FindingsSummary({ findings, activeSeverity, onSelectSeverity }: 
               onClick={() => onSelectSeverity(isActive ? "ALL" : severity)}
               aria-pressed={isActive}
               className={`focus-ring flex min-w-[5.5rem] flex-1 flex-col justify-center border-l-2 px-3.5 py-1.5 text-left transition-[background-color] duration-base ${SEVERITY_RAIL[severity]} ${
-                isActive ? "bg-white/10" : "bg-black/25 hover:bg-black/40"
+                isActive ? "bg-accent/10" : "bg-surface-sunken hover:bg-surface-elevated"
               }`}
             >
               <span className="font-data text-lg font-semibold leading-none text-text-primary">
